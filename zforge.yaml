@@ -1,0 +1,67 @@
+# zforge.yaml: written from your answers (`zforge setup`).
+# This file is protected: the workflow always reads it from the default branch, never from a PR.
+client: "zforge-trial-key"
+# The agent and how it signs in. The workflow refuses to start while its secret is empty.
+# (https://github.com/iAveshh/zenith-forge/blob/main/docs/guides/sign-in.md)
+agents:
+  - harness: claude-code
+    auth: anthropic-key
+# model: <model id>   # optional: the model every agent uses; unset, each agent program picks its own
+stack:
+  language: javascript   # the project's primary language
+  testCommand: npm test  # found from package.json and package-lock.json; check it
+  # formatCommand: <your command>   # optional: zforge formats the agent's changes with it
+  # buildCommand: <your command>   # TODO: optional build command
+  # Dependency install, run by the workflow's trusted deps step with NO secrets (install scripts run repo code).
+  installCommand: npm ci  # found from package.json and package-lock.json; check it
+codeHost:
+  kind: github
+  defaultBranch: "main"
+deploy:
+  adapter: command
+  command: "node deploy.mjs"
+  timeoutSeconds: 600
+  # The GitHub environment of the deploy job; a person approves each deploy with the label zforge:deploy-approved (weaker).
+  environment: "staging"
+  approval: label
+# GitHub logins of the human reviewers of high-tier changes.
+reviewers: ["iAveshh"]
+tiers:
+  default: medium
+  # No high-risk path is set. An example:
+  # rules:
+  #   - tier: high
+  #     paths:
+  #       - "src/payments/**"
+advisor:
+  enabled: true
+# Guide to the AI reviewer (https://github.com/iAveshh/zenith-forge/blob/main/docs/guides/ai-review.md).
+# The AI reviewer reviews each change after verify; more agent runs per change. false turns it off.
+aiReview:
+  enabled: true
+# Guide to network limits (https://github.com/iAveshh/zenith-forge/blob/main/docs/guides/network.md).
+# Network limits: report logs the calls the limit would refuse and refuses no host, but the agent, install, tests, build and format already run as separate accounts without sudo or Docker (Docker-based tests can fail); enforce refuses; off is no limit. Claude Code only.
+network:
+  mode: report
+telemetry:
+  optIn: false
+# Optional Jira: uncomment to require a Jira ticket id on every ticket, spec and pull request.
+# jira:
+#   projectKey: ABC
+# Registry entries this install ships (from zforge's third-party.json).
+thirdParty:
+  - name: zod
+    version: 4.6.7
+    license: MIT
+    reviewedAt: 2026-12-09
+    source: https://www.npmjs.com/package/zod/v/4.6.7
+  - name: yaml
+    version: 2.9.1
+    license: ISC
+    reviewedAt: 2026-12-09
+    source: https://www.npmjs.com/package/yaml/v/2.9.1
+  - name: picomatch
+    version: 4.0.7
+    license: MIT
+    reviewedAt: 2026-12-09
+    source: https://www.npmjs.com/package/picomatch/v/4.0.7

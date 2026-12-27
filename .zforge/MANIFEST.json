@@ -1,0 +1,59 @@
+{
+  "cliSha256": "6c6c5b209abd3a44ec3c6911a64507ce8075b201ea1ba30e78f19f8f8147f948",
+  "files": {
+    ".claude/agents/reviewer.md": "198c345f3a177303a334c71fddf730e788517b231693cbd41d2a789cbc1aae5a",
+    ".claude/skills/zforge-build/SKILL.md": "35afad4cd032fa3f8a14d61706ed2171d83db9ee9719e52a09c1da1833c5f420",
+    ".claude/skills/zforge-checkpoint/SKILL.md": "6f1ea89b1b9ecdaddcca45d61c3db870b3b600c3414ee7b075cc6e5b43f09a7f",
+    ".claude/skills/zforge-deploy/SKILL.md": "2c9a56d1de0be53a11785d34498d5b9bb3975cb8f0d9f8e0600c66a7fb4d6908",
+    ".claude/skills/zforge-intake/SKILL.md": "3964cb02ead1e5c026dd60e4c0759ec7615755e957dd6e6fd1084bf8421da0dd",
+    ".claude/skills/zforge-plan/SKILL.md": "6ae3757d29615414c6bc615169dfdcf0a9f7eedc206974cbe7330118707b7936",
+    ".claude/skills/zforge-review/SKILL.md": "4b03906db6b791dabddf2ecc903fe6156093c669572179a7c4c5beafedeeabfa",
+    ".claude/skills/zforge-second-look/SKILL.md": "2bdfcf32402fa3f5c5b83ab72f168b84717bfd8514c8b3f0be12d5b163a7a71e",
+    ".claude/skills/zforge-verify/SKILL.md": "c32f7fbd26b7f275d23482c3bbaa186b7613ee96d36c94c70dddcbb3b8cfd5fb",
+    ".github/ISSUE_TEMPLATE/zforge-change.yml": "d87e1e9f7dbdf80ef577121c8d3c7469e5ee3142dfe0c2f28d435f032eb0ad71",
+    ".github/workflows/zforge.yml": "2bf7783014727427fef01693a286ad3f600cd640237364a7f9d260a349d918dc",
+    ".zforge/prelude.sh": "51aa00afb6f7d1be86bac5624eb8a13663511275fa7f52cf96333a3ba4bc761f"
+  },
+  "harness": "claude-code",
+  "owner": "@iAveshh",
+  "pins": {},
+  "thirdParty": [
+    {
+      "license": "MIT",
+      "name": "zod",
+      "reviewedAt": "2026-12-09",
+      "source": "https://www.npmjs.com/package/zod/v/4.6.7",
+      "version": "4.6.7"
+    },
+    {
+      "license": "ISC",
+      "name": "yaml",
+      "reviewedAt": "2026-12-09",
+      "source": "https://www.npmjs.com/package/yaml/v/2.9.1",
+      "version": "2.9.1"
+    },
+    {
+      "license": "MIT",
+      "name": "picomatch",
+      "reviewedAt": "2026-12-09",
+      "source": "https://www.npmjs.com/package/picomatch/v/4.0.7",
+      "version": "4.0.7"
+    }
+  ],
+  "workflowActions": {
+    "actions/checkout": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+    "actions/setup-node": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+    "actions/upload-artifact": "cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+  },
+  "writtenPins": {
+    "actions/checkout@v7": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+    "actions/create-github-app-token@v3": "acaece7d8da19e4b5d04e168913c70a76932682e",
+    "actions/setup-dotnet@v6": "0f4a354dd5547a28c70b7853dbd95d5b67886e73",
+    "actions/setup-go@v7": "d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
+    "actions/setup-java@v6": "d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+    "actions/setup-node@v7": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+    "actions/setup-python@v7": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+    "actions/upload-artifact@v7": "cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+  },
+  "zforgeVersion": "2.2.0"
+}

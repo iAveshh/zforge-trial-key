@@ -1,0 +1,16 @@
+[
+  {
+    "id": "pre-design",
+    "source": "advisor",
+    "advisorError": "No advisor tool is available in this harness",
+    "summary": "",
+    "at": "2026-12-31T16:38:18.780Z"
+  },
+  {
+    "id": "pre-design",
+    "source": "reviewer-subagent",
+    "summary": "Reviewer: spec matches ticket and code. Concerns: Design should state that a whitespace-only word is used as given until the open question is answered; state that a missing (undefined) word gives Hello. Both applied in the spec.",
+    "at": "2026-12-31T16:38:29.414Z",
+    "verdict": "concerns"
+  }
+]

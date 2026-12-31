@@ -1,0 +1,48 @@
+# Test branch only, never merged: row FA1 of zenith-forge's acceptance/assistant.md (the assistant on an API key).
+name: assistant-live
+on:
+  push:
+    branches: [claude/project-thread-lhmgpy]
+    paths: ['.github/workflows/assistant-live.yml']
+env:
+  ZF_SHA: ab4be00
+  CHANGE: '5'
+permissions: {}
+concurrency: { group: assistant-live, cancel-in-progress: false }
+defaults: { run: { shell: bash } }
+jobs:
+  allowed:
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { try: [1, 2, 3] } }
+    timeout-minutes: 45
+    permissions: { contents: write, pull-requests: write, issues: read, actions: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { path: live, persist-credentials: false }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: main, path: clone, fetch-depth: 0, persist-credentials: false }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { repository: iAveshh/zenith-forge, ref: main, path: zf, fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, package-manager-cache: false }
+      - run: |
+          cd zf && git checkout -q "$ZF_SHA" && npm ci --ignore-scripts --no-audit --no-fund && npm run bundle
+          mkdir -p "$RUNNER_TEMP/pack" && npm pack --pack-destination "$RUNNER_TEMP/pack"
+          npm install -g "$RUNNER_TEMP"/pack/*.tgz @anthropic-ai/claude-code@2.1.354
+          zforge --version; claude --version
+          git -C ../clone config user.name zforge-acceptance
+          git -C ../clone config user.email zforge-acceptance@example.invalid
+      - name: Run the ten allowed requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          # The script deletes its HOME at the end; copies of the transcripts stay for the token count.
+          ( while sleep 3; do for d in /tmp/assistant-live-*/.claude/projects; do [ -d "$d" ] && mkdir -p "$RUNNER_TEMP/t/$(basename "$(dirname "$(dirname "$d")")")" && cp -r "$d" "$RUNNER_TEMP/t/$(basename "$(dirname "$(dirname "$d")")")/" 2>/dev/null; done; done ) &
+          copier=$!
+          code=0
+          node zf/scripts/assistant-live.mjs --clone clone --change "$CHANGE" --planted-change "$CHANGE" \
+            --out "$RUNNER_TEMP/fa" --part allowed --model claude-haiku-5-5 --only 4 --login "$GITHUB_REPOSITORY_OWNER" --total-limit 1500 || code=$?
+          kill $copier || true
+          node live/usage.mjs "$RUNNER_TEMP/t" || true
+          exit $code

@@ -6,9 +6,9 @@ client: "zforge-trial-key"
 agents:
   - harness: claude-code
     auth: anthropic-key
-    model: claude-sonnet-5-6
+    model: claude-haiku-5-5
 # The model of local runs (zforge run).
-localModel: claude-sonnet-5-6
+localModel: claude-haiku-5-5
 stack:
   language: javascript   # the project's primary language
   testCommand: npm test  # found from package.json and package-lock.json; check it

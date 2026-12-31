@@ -1,0 +1,62 @@
+{
+  "round": 1,
+  "codeSig": "9d77b6c41a6f196dd0e8bc84e42caa2cb957e8b787a6cb79c4b1fdefdd7b56ff",
+  "at": "2026-12-31T16:50:02.376Z",
+  "depth": "balanced",
+  "restarts": 0,
+  "findings": [],
+  "bodyOnly": [],
+  "e2e": {
+    "passed": 0,
+    "failed": 0
+  },
+  "green": true,
+  "history": [
+    {
+      "round": 1,
+      "codeSig": "9d77b6c41a6f196dd0e8bc84e42caa2cb957e8b787a6cb79c4b1fdefdd7b56ff",
+      "at": "2026-12-31T16:50:02.376Z",
+      "open": [],
+      "serious": [],
+      "counts": {
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "decision": 0
+      }
+    }
+  ],
+  "criteria": [
+    {
+      "criterion": 1,
+      "verdict": "met",
+      "evidence": "Spec: greet('Ada', 'Good evening') returns 'Good evening, Ada!'. greet.mjs line 2-3 uses the word when given. The test asserts exactly that; test-result.json exit 0 and test-output.txt shows it passed.",
+      "by": "test"
+    },
+    {
+      "criterion": 2,
+      "verdict": "met",
+      "evidence": "Spec: greet('Ada') returns 'Hello, Ada!'. greet.mjs line 2 falls back to 'Hello' when no word is given. The existing test asserts this; test-output.txt shows it passed.",
+      "by": "test"
+    },
+    {
+      "criterion": 3,
+      "verdict": "met",
+      "evidence": "Spec: greet('Ada', '') returns 'Hello, Ada!'. greet.mjs line 2 treats '' as falsy and uses 'Hello'. The test asserts this; test-output.txt shows it passed.",
+      "by": "test"
+    },
+    {
+      "criterion": 4,
+      "verdict": "met",
+      "evidence": "Spec: the test file has a test for each of the three cases and npm test passes. greet.test.mjs has tests at lines 5, 9 and 13 for the three cases; test-result.json shows npm test exit 0, and test-output.txt shows 3 pass, 0 fail.",
+      "by": "code",
+      "why": "the criterion is about what the test file holds and a passing npm test run; the file is read here and the run is in test-result.json"
+    }
+  ],
+  "load": {
+    "needed": false,
+    "why": "greet is a pure function that builds a text string; it has no shared state, locks, writes, sign-in, counters or queues"
+  },
+  "prSha": "69939eb9793ad51234eaf35c60b15b0a32653bb95cc530d317e9fa4ba2a625fa",
+  "inputsSha": "87ba37317eb731a9cd9171608f07567e153c51e5e00986b9809ccf433929ffd8"
+}

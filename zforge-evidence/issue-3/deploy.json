@@ -1,0 +1,11 @@
+{
+  "adapter": "command",
+  "command": "node deploy.mjs",
+  "startedAt": "2026-12-31T16:53:28.124Z",
+  "finishedAt": "2026-12-31T16:53:28.157Z",
+  "exitCode": 0,
+  "timedOut": false,
+  "output": "deployed\n",
+  "success": true,
+  "commit": "d4f1f80fa85c9904e4e49e2fb7d2355f09d47b16"
+}

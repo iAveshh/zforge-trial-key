@@ -1,0 +1,18 @@
+$ npm test
+
+> zforge-trial-key@1.0.0 test
+> node --test
+
+✔ greets by name (0.524349ms)
+✔ uses the greeting word when one is given (0.079872ms)
+✔ says Hello when the greeting word is empty (0.078796ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50.652475
+
+[exit 0]
